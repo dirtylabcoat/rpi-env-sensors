@@ -1,0 +1,12 @@
+[Unit]
+Description=Environment Sensors
+[Service]
+Type=simple
+ExecStart=/usr/bin/env-sensors.py
+SuccessExitStatus=143
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
+
