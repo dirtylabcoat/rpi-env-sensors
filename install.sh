@@ -17,3 +17,12 @@ if [ ! -f /usr/share/fonts/truetype/RobotoMono/RobotoMono-Medium.ttf ]; then
 fi
 raspi-config nonint do_i2c 0
 python3 -m pip install -r ./requirements.txt
+chmod +x ./env-sensors.py
+cp ./env-sensors.py /usr/bin/
+cp ./env-sensors.service /etc/systemd/system/
+systemctl env-sensors.service
+systemctl start env-sensors.service
+systemctl status env-sensors.service
+
+exit 0
+
